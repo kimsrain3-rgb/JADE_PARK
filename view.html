@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>남은 횟수 조회 | 제이드파크골프</title>
+<style>
+:root{
+  --green-900:#14421C;
+  --green-700:#1B5E20;
+  --green-500:#2E7D32;
+  --green-300:#66BB6A;
+  --green-50:#EAF4EC;
+  --bg:#F6F7F6;
+  --card:#FFFFFF;
+  --line:#E2E5E2;
+  --text:#1C1F1C;
+  --text-sub:#5F6A60;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%;
+}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.06);padding-bottom:40px;}
+.pad{padding:0 18px;}
+
+.hd{background:var(--green-700);color:#fff;padding:20px 18px;}
+.hd .logo{font-size:19px;font-weight:800;}
+.hd .logo small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:2px;}
+
+/* 이용권 카드 */
+.pass{
+  margin:16px 18px;background:#fff;border:1px solid var(--line);border-radius:18px;
+  overflow:hidden;
+}
+.pass .top{padding:18px 18px 14px;border-bottom:1px dashed var(--line);}
+.pass .club{font-size:21px;font-weight:800;}
+.pass .no{margin-top:4px;display:inline-block;padding:4px 10px;background:var(--green-50);color:var(--green-700);border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.5px;}
+.pass .mid{padding:22px 18px 20px;text-align:center;}
+.pass .label{font-size:15px;color:var(--text-sub);font-weight:700;}
+.big{margin:6px 0 2px;font-weight:800;color:var(--green-700);line-height:1;}
+.big .n{font-size:76px;letter-spacing:-3px;}
+.big .u{font-size:26px;}
+.of{font-size:17px;color:var(--text-sub);font-weight:700;}
+.bar{height:12px;background:#E7EAE7;border-radius:999px;margin:16px 0 8px;overflow:hidden;}
+.bar i{display:block;height:100%;background:var(--green-500);border-radius:999px;}
+.exp{padding:14px 18px;background:#FAFBFA;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:16px;}
+.exp .k{color:var(--text-sub);}
+.exp .v{font-weight:700;}
+
+.sec{margin:24px 18px 8px;font-size:17px;font-weight:800;}
+.list{margin:0 18px;}
+.item{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.item .l .d{font-size:14px;color:var(--text-sub);}
+.item .l .n{font-size:18px;font-weight:700;margin-top:2px;}
+.item .r{
+  flex:none;background:var(--green-50);color:var(--green-700);
+  padding:8px 12px;border-radius:10px;font-size:17px;font-weight:800;white-space:nowrap;
+}
+.empty{color:var(--text-sub);font-size:15px;padding:10px 2px;}
+
+.btns{margin:24px 18px 0;display:flex;flex-direction:column;gap:10px;}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;height:60px;border:0;border-radius:14px;
+  font-size:19px;font-weight:800;font-family:inherit;cursor:pointer;text-decoration:none;
+  background:var(--green-700);color:#fff;
+}
+.btn:active{background:var(--green-900);}
+.btn.ghost{background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);}
+.btn svg{width:22px;height:22px;}
+.foot{margin:26px 18px 0;text-align:center;font-size:14px;color:var(--text-sub);}
+.foot a{color:var(--green-700);}
+.ph{color:#9AA29B;}
+
+/* 안내문 출력용 */
+@media print{
+  body{background:#fff;}
+  .btns,.foot,.hd{display:none;}
+  .wrap{box-shadow:none;}
+  #printArea{display:block;}
+}
+#printArea{display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div class="logo"><small>JADE PARK GOLF</small>제이드파크골프 이용권</div>
+  </div>
+
+  <div class="pass">
+    <div class="top">
+      <div class="club" id="club">제이드파크골프클럽</div>
+      <div class="no" id="passNo">제이드-001</div>
+    </div>
+    <div class="mid">
+      <div class="label">남은 횟수</div>
+      <div class="big"><span class="n" id="left">93</span><span class="u">회</span></div>
+      <div class="of">총 <b id="total">100</b>회 중 <b id="used">7</b>회 사용</div>
+      <div class="bar"><i id="bar" style="width:93%"></i></div>
+    </div>
+    <div class="exp">
+      <span class="k">유효기간</span>
+      <span class="v" id="exp">2027. 12. 31</span>
+    </div>
+  </div>
+
+  <div class="sec">이용내역</div>
+  <div class="list" id="hist"></div>
+
+  <div class="btns">
+    <button class="btn" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+      안내문 출력
+    </button>
+    <a class="btn ghost" href="tel:0000000000">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg>
+      구장 전화
+    </a>
+  </div>
+
+  <div class="foot">
+    문의 <span class="ph">[ 000-0000-0000 ]</span><br>
+    <a href="apply.html">할인권 신청 페이지</a>
+  </div>
+
+  <!-- 출력용 안내문 -->
+  <div id="printArea" style="padding:20px 18px;">
+    <h2 style="margin:0 0 6px;">제이드파크골프 할인권 안내문</h2>
+    <p style="margin:0 0 14px;color:#5F6A60;">이 종이를 동호회 게시판에 붙여 주세요.</p>
+    <p>동호회 : <b id="p1"></b><br>
+       이용권 번호 : <b id="p2"></b><br>
+       남은 횟수 : <b id="p3"></b><br>
+       유효기간 : <b id="p4"></b></p>
+    <p style="margin-top:14px;">· 구장 방문 시 카운터에 <b>이용권 번호</b>를 말씀해 주세요.<br>
+       · 사용 후 남은 횟수는 이 링크에서 언제든 확인할 수 있습니다.</p>
+  </div>
+</div>
+
+<script>
+/* ===== 가짜 데이터 (백엔드 연결 전) ===== */
+var DATA = {
+  club: '제이드파크골프클럽',
+  passNo: '제이드-001',
+  total: 100,
+  left: 93,
+  expire: '2027. 12. 31',
+  history: [
+    { date:'2026-08-14', name:'김철수', count:2 },
+    { date:'2026-08-09', name:'박영희', count:1 },
+    { date:'2026-08-03', name:'이만수', count:4 },
+    { date:'2026-07-28', name:'정도현', count:2 }
+  ]
+};
+
+document.getElementById('club').textContent   = DATA.club;
+document.getElementById('passNo').textContent = DATA.passNo;
+document.getElementById('left').textContent   = DATA.left;
+document.getElementById('total').textContent  = DATA.total;
+document.getElementById('used').textContent   = DATA.total - DATA.left;
+document.getElementById('exp').textContent    = DATA.expire;
+document.getElementById('bar').style.width    = Math.round(DATA.left / DATA.total * 100) + '%';
+
+var hist = document.getElementById('hist');
+if(DATA.history.length === 0){
+  hist.innerHTML = '<div class="empty">아직 이용내역이 없습니다.</div>';
+}else{
+  DATA.history.forEach(function(h){
+    var el = document.createElement('div');
+    el.className = 'item';
+    el.innerHTML =
+      '<div class="l"><div class="d">' + h.date + '</div><div class="n">' + h.name + '</div></div>' +
+      '<div class="r">-' + h.count + '회</div>';
+    hist.appendChild(el);
+  });
+}
+
+/* 출력용 */
+document.getElementById('p1').textContent = DATA.club;
+document.getElementById('p2').textContent = DATA.passNo;
+document.getElementById('p3').textContent = DATA.left + '회 / ' + DATA.total + '회';
+document.getElementById('p4').textContent = DATA.expire;
+</script>
+</body>
+</html>

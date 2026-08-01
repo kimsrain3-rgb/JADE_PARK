@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>제이드파크골프 할인권 시스템 (시안)</title>
+<style>
+:root{--green-700:#1B5E20;--green-900:#14421C;--green-50:#EAF4EC;--bg:#F6F7F6;--line:#E2E5E2;--text:#1C1F1C;--text-sub:#5F6A60;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%;}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.06);padding-bottom:40px;}
+.hd{background:var(--green-700);color:#fff;padding:26px 18px 24px;}
+.hd small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:2px;margin-bottom:4px;}
+.hd .t{font-size:24px;font-weight:800;letter-spacing:-.5px;}
+.hd .s{margin-top:8px;font-size:15px;opacity:.85;}
+.pad{padding:18px;}
+.note{background:#FFF7E0;border:1px solid #F0DFA8;border-radius:12px;padding:14px 16px;font-size:15px;color:#6B5200;font-weight:600;margin-bottom:18px;}
+a.card{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:18px;margin-bottom:12px;text-decoration:none;color:var(--text);
+}
+a.card:active{background:var(--green-50);}
+a.card .n{font-size:20px;font-weight:800;}
+a.card .d{margin-top:2px;font-size:14px;color:var(--text-sub);font-weight:500;}
+a.card .go{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green-50);display:flex;align-items:center;justify-content:center;}
+a.card .go svg{width:18px;height:18px;}
+.foot{margin-top:24px;text-align:center;font-size:14px;color:var(--text-sub);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <small>JADE PARK GOLF</small>
+    <div class="t">할인권 시스템</div>
+    <div class="s">화면 시안 · 폰에서 확인용</div>
+  </div>
+  <div class="pad">
+    <div class="note">아직 화면만 만든 시안입니다. 데이터는 전부 예시이고, 새로고침하면 처음으로 돌아갑니다.</div>
+
+    <a class="card" href="apply.html">
+      <span><span class="n">1. 신청 페이지</span><span class="d">동호회가 할인권을 신청하는 화면</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="card" href="view.html">
+      <span><span class="n">2. 남은 횟수 조회</span><span class="d">구매한 동호회가 보는 화면</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <a class="card" href="admin.html">
+      <span><span class="n">3. 관리자</span><span class="d">입금확인 · 차감 · 현금영수증 · 현황</span></span>
+      <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="#1B5E20" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>
+
+    <div class="foot">제이드파크골프</div>
+  </div>
+</div>
+</body>
+</html>

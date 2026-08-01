@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>관리자 | 제이드파크골프</title>
+<style>
+:root{
+  --green-900:#14421C;
+  --green-700:#1B5E20;
+  --green-500:#2E7D32;
+  --green-300:#66BB6A;
+  --green-50:#EAF4EC;
+  --bg:#F6F7F6;
+  --card:#FFFFFF;
+  --line:#E2E5E2;
+  --text:#1C1F1C;
+  --text-sub:#5F6A60;
+  --danger:#C62828;
+  --radius:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+  font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%;
+}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.06);padding-bottom:40px;}
+
+.hd{background:var(--green-700);color:#fff;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;}
+.hd .t{font-size:19px;font-weight:800;}
+.hd .t small{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:2px;}
+.hd a{color:#fff;opacity:.8;font-size:14px;text-decoration:none;}
+
+/* 탭 */
+.tabs{display:flex;background:var(--green-700);position:sticky;top:0;z-index:10;}
+.tabs button{
+  flex:1;height:54px;border:0;background:transparent;color:rgba(255,255,255,.65);
+  font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;position:relative;padding:0 2px;
+}
+.tabs button.on{color:#fff;}
+.tabs button.on::after{content:'';position:absolute;left:12%;right:12%;bottom:0;height:4px;background:#fff;border-radius:4px 4px 0 0;}
+.tabs .badge{
+  display:inline-block;min-width:20px;margin-left:3px;padding:0 5px;
+  background:#FFCA28;color:#4A3800;border-radius:999px;font-size:12px;font-weight:800;vertical-align:1px;
+}
+.page{display:none;padding:16px 18px 0;}
+.page.on{display:block;}
+
+/* 공통 카드 */
+.box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;}
+.box .name{font-size:20px;font-weight:800;}
+.box .no{display:inline-block;margin-top:4px;padding:3px 9px;background:var(--green-50);color:var(--green-700);border-radius:999px;font-size:13px;font-weight:700;}
+.rows{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px;}
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:16px;}
+.row .k{color:var(--text-sub);flex:none;}
+.row .v{font-weight:700;text-align:right;word-break:break-all;}
+.row .v.money{color:var(--green-700);font-size:18px;}
+.row .v.dep{color:#B24A00;letter-spacing:.5px;}
+
+.btn{
+  display:block;width:100%;height:54px;margin-top:14px;border:0;border-radius:12px;
+  font-size:18px;font-weight:800;font-family:inherit;cursor:pointer;
+  background:var(--green-700);color:#fff;
+}
+.btn:active{background:var(--green-900);}
+.btn.big{height:76px;font-size:26px;border-radius:16px;}
+.btn.ghost{background:#fff;color:var(--green-700);border:1.5px solid var(--green-500);}
+.btn[disabled]{background:#C8CDC8;color:#fff;cursor:default;}
+
+.sec{margin:22px 0 10px;font-size:17px;font-weight:800;}
+.count{margin:0 0 14px;font-size:16px;font-weight:700;color:var(--text-sub);}
+.count b{color:var(--green-700);font-size:20px;}
+.empty{padding:34px 10px;text-align:center;color:var(--text-sub);font-size:16px;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);}
+
+/* 차감 탭 */
+.search{position:relative;}
+.search input{
+  width:100%;height:58px;padding:0 14px;font-size:18px;font-family:inherit;
+  border:1.5px solid var(--line);border-radius:12px;background:#fff;
+}
+.search input:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(46,125,50,.14);}
+.result{margin-top:10px;}
+.ritem{
+  width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;
+  font-family:inherit;font-size:17px;cursor:pointer;
+}
+.ritem.sel{border-color:var(--green-500);background:var(--green-50);}
+.ritem .nm{font-weight:800;font-size:18px;}
+.ritem .lf{color:var(--green-700);font-weight:800;white-space:nowrap;}
+
+.picked{background:var(--green-700);color:#fff;border-radius:16px;padding:18px;margin:6px 0 18px;}
+.picked .nm{font-size:20px;font-weight:800;}
+.picked .lf{margin-top:6px;font-size:15px;opacity:.9;}
+.picked .lf b{font-size:34px;font-weight:800;letter-spacing:-1px;}
+
+.lab{margin:18px 0 8px;font-size:16px;font-weight:800;}
+.nums{display:flex;gap:10px;}
+.nums button{
+  flex:1;height:72px;border:1.5px solid var(--line);background:#fff;border-radius:14px;
+  font-family:inherit;font-size:30px;font-weight:800;color:var(--text-sub);cursor:pointer;
+}
+.nums button.on{background:var(--green-500);border-color:var(--green-500);color:#fff;}
+#userName{width:100%;height:58px;padding:0 14px;font-size:18px;font-family:inherit;border:1.5px solid var(--line);border-radius:12px;}
+#userName:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(46,125,50,.14);}
+
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  max-width:420px;width:calc(100% - 36px);
+  background:var(--green-900);color:#fff;padding:16px 18px;border-radius:14px;
+  font-size:17px;font-weight:700;text-align:center;
+  opacity:0;pointer-events:none;transition:.25s;z-index:50;
+}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+
+/* 현황 요약 2x2 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;}
+.stat .k{font-size:14px;color:var(--text-sub);font-weight:700;}
+.stat .v{margin-top:2px;font-size:30px;font-weight:800;color:var(--green-700);letter-spacing:-1px;}
+.stat .v small{font-size:15px;font-weight:700;margin-left:2px;}
+.stat.dark{background:var(--green-700);border-color:var(--green-700);}
+.stat.dark .k{color:rgba(255,255,255,.75);}
+.stat.dark .v{color:#fff;}
+
+.hitem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.hitem .d{font-size:13px;color:var(--text-sub);}
+.hitem .n{font-size:17px;font-weight:700;}
+.hitem .c{flex:none;background:var(--green-50);color:var(--green-700);padding:7px 11px;border-radius:9px;font-weight:800;white-space:nowrap;}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:800;}
+.tag.p{background:#E8F1FB;color:#14508F;}
+.tag.b{background:#FCF0E3;color:#8A4B00;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div class="t"><small>JADE PARK GOLF</small>관리자</div>
+    <a href="apply.html">신청페이지</a>
+  </div>
+
+  <div class="tabs">
+    <button class="on" data-tab="pay">입금대기<span class="badge" id="bPay">0</span></button>
+    <button data-tab="use">차감</button>
+    <button data-tab="cash">현금영수증<span class="badge" id="bCash">0</span></button>
+    <button data-tab="all">현황</button>
+  </div>
+
+  <!-- ===== 탭1 입금 대기 ===== -->
+  <div class="page on" id="page-pay">
+    <p class="count">입금 대기 <b id="cPay">0</b>건</p>
+    <div id="payList"></div>
+  </div>
+
+  <!-- ===== 탭2 차감 ===== -->
+  <div class="page" id="page-use">
+    <div class="search">
+      <input type="text" id="q" placeholder="동호회 이름 검색" autocomplete="off">
+    </div>
+    <div class="result" id="result"></div>
+
+    <div id="useForm" style="display:none;">
+      <div class="picked">
+        <div class="nm" id="pName">-</div>
+        <div class="lf">남은 횟수 <b id="pLeft">0</b>회</div>
+      </div>
+
+      <div class="lab">인원수</div>
+      <div class="nums" id="nums">
+        <button data-n="1" class="on">1</button>
+        <button data-n="2">2</button>
+        <button data-n="3">3</button>
+        <button data-n="4">4</button>
+      </div>
+
+      <div class="lab">이용자 대표 이름</div>
+      <input type="text" id="userName" placeholder="예) 김철수" autocomplete="off">
+
+      <button class="btn big" id="minusBtn" style="margin-top:20px;">1회 빼기</button>
+      <button class="btn ghost" id="cancelUse">다른 동호회 찾기</button>
+    </div>
+  </div>
+
+  <!-- ===== 탭3 현금영수증 ===== -->
+  <div class="page" id="page-cash">
+    <p class="count">발행 대기 <b id="cCash">0</b>건</p>
+    <div id="cashList"></div>
+  </div>
+
+  <!-- ===== 탭4 전체 현황 ===== -->
+  <div class="page" id="page-all">
+    <div class="grid">
+      <div class="stat"><div class="k">판매 동호회</div><div class="v" id="sClub">0<small>곳</small></div></div>
+      <div class="stat"><div class="k">총 판매 횟수</div><div class="v" id="sTotal">0<small>회</small></div></div>
+      <div class="stat"><div class="k">사용된 횟수</div><div class="v" id="sUsed">0<small>회</small></div></div>
+      <div class="stat dark"><div class="k">남은 횟수</div><div class="v" id="sLeft">0<small>회</small></div></div>
+    </div>
+
+    <div class="sec">동호회 목록</div>
+    <div id="clubList"></div>
+
+    <div class="sec">최근 이용내역</div>
+    <div id="allHist"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= 가짜 데이터 (새로고침하면 초기화됨) ================= */
+var pending = [
+  { id:1, club:'푸른잔디회',     mgr:'김상수', tel:'010-2345-6789', qty:100, amount:1000000, dep:'제이드4821', at:'2026-08-01 09:12' },
+  { id:2, club:'한마음파크골프', mgr:'이정희', tel:'010-8811-2244', qty:200, amount:2000000, dep:'제이드7305', at:'2026-07-31 17:40' },
+  { id:3, club:'솔밭동호회',     mgr:'박동철', tel:'010-5566-1212', qty:100, amount:1000000, dep:'제이드1190', at:'2026-07-31 11:05' },
+  { id:4, club:'새벽바람회',     mgr:'최영자', tel:'010-3322-7788', qty:100, amount:1000000, dep:'제이드6642', at:'2026-07-30 15:22' }
+];
+
+var clubs = [
+  { no:'제이드-001', name:'제이드파크골프클럽', total:100, left:93,  exp:'2027.12.31' },
+  { no:'제이드-002', name:'상록수파크골프회',   total:200, left:171, exp:'2027.12.31' },
+  { no:'제이드-003', name:'백년회',             total:100, left:58,  exp:'2027.12.31' },
+  { no:'제이드-004', name:'행복나눔 파크골프',  total:100, left:100, exp:'2027.12.31' },
+  { no:'제이드-005', name:'금호클럽',           total:100, left:42,  exp:'2027.12.31' }
+];
+
+var receipts = [
+  { id:1, club:'제이드파크골프클럽', type:'소득공제', no:'010-1234-5678',  amount:1000000 },
+  { id:2, club:'상록수파크골프회',   type:'지출증빙', no:'123-45-67890',   amount:2000000 },
+  { id:3, club:'백년회',             type:'소득공제', no:'010-9876-5432',  amount:1000000 },
+  { id:4, club:'금호클럽',           type:'지출증빙', no:'220-81-11223',   amount:1000000 }
+];
+
+var history = [
+  { date:'2026-08-01 10:20', club:'금호클럽',           name:'정도현', count:4 },
+  { date:'2026-08-01 09:05', club:'제이드파크골프클럽', name:'김철수', count:2 },
+  { date:'2026-07-31 16:30', club:'백년회',             name:'오순남', count:3 },
+  { date:'2026-07-31 14:12', club:'상록수파크골프회',   name:'윤기훈', count:1 },
+  { date:'2026-07-30 11:40', club:'제이드파크골프클럽', name:'박영희', count:1 }
+];
+
+/* ================= 공통 ================= */
+function won(n){ return n.toLocaleString('ko-KR') + '원'; }
+function el(html){ var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; }
+
+var toastEl = document.getElementById('toast'), toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('on'); }, 2200);
+}
+
+/* 탭 전환 */
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.remove('on'); });
+    document.querySelectorAll('.page').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    document.getElementById('page-' + b.dataset.tab).classList.add('on');
+    window.scrollTo(0,0);
+  });
+});
+
+/* ================= 탭1 : 입금 대기 ================= */
+function renderPending(){
+  var box = document.getElementById('payList');
+  box.innerHTML = '';
+  document.getElementById('cPay').textContent = pending.length;
+  document.getElementById('bPay').textContent = pending.length;
+
+  if(pending.length === 0){
+    box.appendChild(el('<div class="empty">입금 대기 중인 신청이 없습니다.</div>'));
+    return;
+  }
+  pending.forEach(function(p){
+    var card = el(
+      '<div class="box">' +
+        '<div class="name">' + p.club + '</div>' +
+        '<div class="rows">' +
+          '<div class="row"><span class="k">담당자</span><span class="v">' + p.mgr + '</span></div>' +
+          '<div class="row"><span class="k">연락처</span><span class="v">' + p.tel + '</span></div>' +
+          '<div class="row"><span class="k">수량</span><span class="v">' + p.qty + '장 (' + p.qty + '회)</span></div>' +
+          '<div class="row"><span class="k">금액</span><span class="v money">' + won(p.amount) + '</span></div>' +
+          '<div class="row"><span class="k">입금자명</span><span class="v dep">' + p.dep + '</span></div>' +
+          '<div class="row"><span class="k">신청일시</span><span class="v">' + p.at + '</span></div>' +
+        '</div>' +
+        '<button class="btn">입금 확인</button>' +
+      '</div>'
+    );
+    card.querySelector('button').addEventListener('click', function(){
+      if(!confirm(p.club + '\n' + won(p.amount) + ' 입금을 확인 처리할까요?')) return;
+      pending = pending.filter(function(x){ return x.id !== p.id; });
+      renderPending();
+      toast(p.club + ' 입금 확인 완료');
+    });
+    box.appendChild(card);
+  });
+}
+
+/* ================= 탭2 : 차감 ================= */
+var picked = null, headCount = 1;
+var q = document.getElementById('q');
+var resultBox = document.getElementById('result');
+var useForm = document.getElementById('useForm');
+
+function renderResult(){
+  var kw = q.value.trim();
+  resultBox.innerHTML = '';
+  if(picked) return;
+  if(!kw){ return; }
+
+  var hit = clubs.filter(function(c){ return c.name.indexOf(kw) > -1 || c.no.indexOf(kw) > -1; });
+  if(hit.length === 0){
+    resultBox.appendChild(el('<div class="empty">검색 결과가 없습니다.</div>'));
+    return;
+  }
+  hit.forEach(function(c){
+    var b = el('<button class="ritem"><span class="nm">' + c.name + '</span><span class="lf">남은 ' + c.left + '회</span></button>');
+    b.addEventListener('click', function(){ pick(c); });
+    resultBox.appendChild(b);
+  });
+}
+q.addEventListener('input', renderResult);
+
+function pick(c){
+  picked = c;
+  resultBox.innerHTML = '';
+  q.style.display = 'none';
+  useForm.style.display = 'block';
+  document.getElementById('pName').textContent = c.name;
+  document.getElementById('pLeft').textContent = c.left;
+  document.getElementById('userName').value = '';
+  setHead(1);
+}
+
+function setHead(n){
+  headCount = n;
+  document.querySelectorAll('#nums button').forEach(function(b){
+    b.classList.toggle('on', parseInt(b.dataset.n,10) === n);
+  });
+  document.getElementById('minusBtn').textContent = n + '회 빼기';
+}
+document.querySelectorAll('#nums button').forEach(function(b){
+  b.addEventListener('click', function(){ setHead(parseInt(b.dataset.n,10)); });
+});
+
+document.getElementById('cancelUse').addEventListener('click', function(){
+  picked = null;
+  useForm.style.display = 'none';
+  q.style.display = 'block';
+  q.value = '';
+  q.focus();
+});
+
+document.getElementById('minusBtn').addEventListener('click', function(){
+  if(!picked) return;
+  var name = document.getElementById('userName').value.trim();
+  if(!name){ alert('이용자 대표 이름을 입력해 주세요.'); document.getElementById('userName').focus(); return; }
+  if(picked.left < headCount){ alert('남은 횟수가 부족합니다. (남은 ' + picked.left + '회)'); return; }
+
+  picked.left -= headCount;
+  history.unshift({
+    date: '방금',
+    club: picked.name,
+    name: name,
+    count: headCount
+  });
+  document.getElementById('pLeft').textContent = picked.left;
+  toast(picked.name + ' ' + headCount + '회 차감 · 남은 ' + picked.left + '회');
+  document.getElementById('userName').value = '';
+  setHead(1);
+  renderAll();
+});
+
+/* ================= 탭3 : 현금영수증 ================= */
+function renderReceipts(){
+  var box = document.getElementById('cashList');
+  box.innerHTML = '';
+  document.getElementById('cCash').textContent = receipts.length;
+  document.getElementById('bCash').textContent = receipts.length;
+
+  if(receipts.length === 0){
+    box.appendChild(el('<div class="empty">발행할 현금영수증이 없습니다.</div>'));
+    return;
+  }
+  receipts.forEach(function(r){
+    var isP = (r.type === '소득공제');
+    var card = el(
+      '<div class="box">' +
+        '<div class="name">' + r.club + '</div>' +
+        '<div style="margin-top:6px;"><span class="tag ' + (isP ? 'p' : 'b') + '">' + r.type + '</span></div>' +
+        '<div class="rows">' +
+          '<div class="row"><span class="k">' + (isP ? '휴대폰 번호' : '사업자번호') + '</span><span class="v">' + r.no + '</span></div>' +
+          '<div class="row"><span class="k">금액</span><span class="v money">' + won(r.amount) + '</span></div>' +
+        '</div>' +
+        '<button class="btn">발행 완료</button>' +
+      '</div>'
+    );
+    card.querySelector('button').addEventListener('click', function(){
+      receipts = receipts.filter(function(x){ return x.id !== r.id; });
+      renderReceipts();
+      toast(r.club + ' 발행 완료 처리');
+    });
+    box.appendChild(card);
+  });
+}
+
+/* ================= 탭4 : 전체 현황 ================= */
+function renderAll(){
+  var total = 0, left = 0;
+  clubs.forEach(function(c){ total += c.total; left += c.left; });
+
+  document.getElementById('sClub').innerHTML  = clubs.length + '<small>곳</small>';
+  document.getElementById('sTotal').innerHTML = total.toLocaleString('ko-KR') + '<small>회</small>';
+  document.getElementById('sUsed').innerHTML  = (total - left).toLocaleString('ko-KR') + '<small>회</small>';
+  document.getElementById('sLeft').innerHTML  = left.toLocaleString('ko-KR') + '<small>회</small>';
+
+  var box = document.getElementById('clubList');
+  box.innerHTML = '';
+  clubs.forEach(function(c){
+    box.appendChild(el(
+      '<div class="box">' +
+        '<div class="name">' + c.name + '</div>' +
+        '<div class="no">' + c.no + '</div>' +
+        '<div class="rows">' +
+          '<div class="row"><span class="k">남은 횟수</span><span class="v money">' + c.left + '회</span></div>' +
+          '<div class="row"><span class="k">총 횟수</span><span class="v">' + c.total + '회</span></div>' +
+          '<div class="row"><span class="k">유효기간</span><span class="v">' + c.exp + '</span></div>' +
+        '</div>' +
+      '</div>'
+    ));
+  });
+
+  var hbox = document.getElementById('allHist');
+  hbox.innerHTML = '';
+  history.slice(0, 8).forEach(function(h){
+    hbox.appendChild(el(
+      '<div class="hitem">' +
+        '<div><div class="d">' + h.date + ' · ' + h.club + '</div><div class="n">' + h.name + '</div></div>' +
+        '<div class="c">-' + h.count + '회</div>' +
+      '</div>'
+    ));
+  });
+}
+
+/* 시작 */
+renderPending();
+renderReceipts();
+renderAll();
+</script>
+</body>
+</html>
